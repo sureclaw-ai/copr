@@ -2,7 +2,7 @@
 
 Name:           gogcli
 Version:        0.48.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -10,7 +10,15 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-BuildRequires:  golang >= 1.25
+# The vendored go.mod declares "go 1.26.0" (raised there by "go mod tidy" from
+# dependency requirements), so the build needs Go >= 1.26. On openSUSE Leap 16.0
+# the only provider of the "golang" symbol is the versioned "go" metapackage,
+# and "golang >= 1.25" is also satisfied by the go-1.25 metapackage (Go 1.25.x).
+# When mock installs that, Go is older than the go.mod floor and tries to
+# download the pinned toolchain over the network (which mock lacks), failing the
+# build. Requiring >= 1.26 forces a new-enough Go on every chroot (Fedora/RHEL/
+# Alma/CentOS/Amazon/Azure all already ship Go >= 1.26) and never selects go-1.25.
+BuildRequires:  golang >= 1.26
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -27,6 +35,10 @@ export CGO_ENABLED=0
 # breaks our CGO_ENABLED=0 build, so opt out. Harmless on upstream Go (Fedora),
 # which ignores this Microsoft-specific variable.
 export MS_GO_NOSYSTEMCRYPTO=1
+# go.mod pins a "toolchain goX.Y.Z" directive. Never try to fetch it over the
+# network (mock build chroots are offline); use the installed toolchain, which
+# the BuildRequires above guarantees satisfies the module's "go" directive.
+export GOTOOLCHAIN=local
 export GOFLAGS="-mod=vendor -trimpath"
 VERSION="v%{version}"
 COMMIT="$(tr -d '\n' < .copr-commit)"
@@ -51,6 +63,11 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Sun Nov 29 2026 Claude <noreply@anthropic.com> - 0.48.2-2
+- Require golang >= 1.26 to match the vendored go.mod "go" directive and set
+  GOTOOLCHAIN=local, so the offline mock build no longer tries to download the
+  pinned toolchain (fixes the openSUSE Leap 16.0 chroot build failure)
+
 * Sun Nov 29 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.2-1
 - Update to v0.48.2
 
