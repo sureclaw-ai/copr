@@ -3,7 +3,7 @@
 %global __requires_exclude_from ^%{_prefix}/lib/ollama/.*$
 
 Name:           ollama
-Version:        0.40.19
+Version:        0.40.21
 Release:        1%{?dist}
 Summary:        Local LLM runner and API server
 
@@ -56,6 +56,9 @@ done
 %{_prefix}/lib/ollama/
 
 %changelog
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.21-1
+- Update to v0.40.21
+
 * Sat Nov 28 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.19-1
 - Update to v0.40.19
 
