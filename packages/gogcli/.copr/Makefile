@@ -7,5 +7,5 @@ srpm:
 	UPSTREAM_URL="https://github.com/openclaw/gogcli.git" \
 	UPSTREAM_TAG_PREFIX="v" \
 	PACKAGE_NAME="gogcli" \
-	GO_VERSION_COMPAT="1.25" \
+	GO_VERSION_COMPAT="1.26" \
 	../../scripts/make_srpm.sh --spec "$(spec)" --outdir "$(outdir)"

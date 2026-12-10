@@ -96,8 +96,6 @@ rm -rf "${srcdir}/.git"
   go mod tidy
 )
 
-tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${package_name}-${version}"
-
 (
   cd "$srcdir"
   export GOFLAGS="-mod=mod"
@@ -105,7 +103,37 @@ tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${pac
   go mod vendor
 )
 
+# Package the vendor tree (built from the consistent, tidy'd go.mod) BEFORE we
+# normalize the go directive below: `go mod vendor` refuses to run against a
+# go.mod whose go directive is lower than any dependency in the build graph
+# requires, so the lowering has to happen after vendoring, not before it.
 tar -C "$srcdir" -czf "${sources_dir}/${package_name}-${version}-vendor.tar.gz" vendor
+rm -rf "${srcdir}/vendor"
+
+if [ -n "$go_version_compat" ]; then
+  # `go mod tidy` above re-raises the `go` directive back up to the highest go
+  # version required by any dependency (undoing the pre-tidy rewrite) and keeps
+  # a `toolchain` line pointing at whatever Go built the SRPM. On target chroots
+  # Go runs with GOTOOLCHAIN=local, which refuses to download or switch
+  # toolchains: if the shipped go.mod's `go` directive is newer than the
+  # chroot's installed Go, the %build step fails hard with
+  #   go: go.mod requires go >= X (running go Y; GOTOOLCHAIN=local)
+  # and the `toolchain` line is ignored under =local anyway. Re-pin the `go`
+  # directive to the compatibility version and drop the `toolchain` directive in
+  # the SHIPPED source go.mod so the package builds against whatever Go the
+  # target chroot provides. The already-vendored tree stays consistent with the
+  # lowered directive under `go build -mod=vendor`.
+  go_mod_tmp="${srcdir}/go.mod.tmp"
+  awk -v compat="$go_version_compat" '
+    /^go [0-9]+\.[0-9]+(\.[0-9]+)?$/ { print "go " compat; next }
+    /^toolchain / { next }
+    { print }
+  ' "${srcdir}/go.mod" >"$go_mod_tmp"
+  mv "$go_mod_tmp" "${srcdir}/go.mod"
+fi
+
+# Pack the source tarball last, so it captures the normalized go.mod above.
+tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${package_name}-${version}"
 
 rpmbuild -bs "$spec" \
   --define "_sourcedir ${sources_dir}" \
