@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           gogcli
-Version:        0.48.3
+Version:        0.49.0
 Release:        1%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
@@ -51,6 +51,9 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-1
+- Update to v0.49.0
+
 * Sun Dec 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.3-1
 - Update to v0.48.3
 
