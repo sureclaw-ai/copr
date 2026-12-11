@@ -2,7 +2,7 @@
 
 Name:           wacli
 Version:        0.28.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        WhatsApp CLI for sync, search, and send
 
 License:        MIT
@@ -11,7 +11,13 @@ Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
 BuildRequires:  gcc
-BuildRequires:  golang >= 1.25
+BuildRequires:  golang >= 1.26
+# cgo (go-sqlite3) needs the Linux kernel UAPI headers (e.g. linux/errno.h).
+# On Fedora/RHEL/Amazon these arrive transitively via glibc-devel, but on
+# Azure Linux they do not, so require them explicitly. openSUSE ships them in
+# linux-glibc-devel, which provides kernel-headers, so this one name resolves
+# on every target chroot.
+BuildRequires:  kernel-headers
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -27,6 +33,11 @@ export CGO_ENABLED=1
 export CGO_CFLAGS="${CGO_CFLAGS:+${CGO_CFLAGS} }-Wno-error=missing-braces"
 export GOFLAGS="-mod=vendor -trimpath"
 export GOWORK=off
+# Build with the chroot's Go toolchain only. Upstream pins a newer toolchain
+# in go.mod; the SRPM lowers the go directive to 1.26 so any builder Go
+# >= 1.26 can build the vendored tree without fetching a toolchain
+# over the network (which is unavailable in the mock build root).
+export GOTOOLCHAIN=local
 go build \
     -tags sqlite_fts5 \
     -ldflags "-X main.version=%{version}" \
@@ -45,6 +56,12 @@ install -Dpm0755 wacli %{buildroot}%{_bindir}/wacli
 %{_bindir}/wacli
 
 %changelog
+* Fri Dec 11 2026 matt haigh <matthaigh27@gmail.com> - 0.28.0-2
+- Lower the go.mod go directive to 1.26 and drop the upstream toolchain pin
+  via GO_VERSION_COMPAT so the SRPM and vendored build no longer require the
+  go 1.27 toolchain; a dependency (go.mau.fi/whatsmeow) needs go >= 1.26, so
+  bump BuildRequires to golang >= 1.26 and build with GOTOOLCHAIN=local
+
 * Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 0.28.0-1
 - Update to v0.28.0
 
