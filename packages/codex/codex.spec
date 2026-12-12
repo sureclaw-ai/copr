@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           codex
-Version:        0.177.1
+Version:        0.177.3
 Release:        1%{?dist}
 Summary:        Coding agent that runs locally in your terminal
 
@@ -42,6 +42,9 @@ install -Dpm0755 codex %{buildroot}%{_bindir}/codex
 %{_bindir}/codex
 
 %changelog
+* Sat Dec 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.177.3-1
+- Update to v0.177.3
+
 * Fri Dec 11 2026 Codex Automation <noreply@users.noreply.github.com> - 0.177.1-1
 - Update to v0.177.1
 
