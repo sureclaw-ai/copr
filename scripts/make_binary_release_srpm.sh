@@ -111,7 +111,25 @@ download_release_asset() {
 download_release_asset "${release_asset_x86_64}" "${release_source_x86_64}"
 download_release_asset "${release_asset_aarch64}" "${release_source_aarch64}"
 
-git clone --depth 1 --branch "${tag}" "${upstream_url}" "${srcdir}"
+# Fetch only the documentation files from the upstream tag rather than cloning
+# the whole repository. Some upstreams (e.g. anomalyco/opencode) are large
+# monorepos: a full `git clone --depth 1 --branch <tag>` of opencode v2.4.4
+# checks out ~15.8k files / ~440 MB just to copy LICENSE and README.md, which
+# exhausts the Copr SRPM builder's disk/time budget. A blobless + sparse
+# shallow clone materializes only DOC_FILES (a few MB) with identical semantics.
+git clone --depth 1 --filter=blob:none --sparse --branch "${tag}" "${upstream_url}" "${srcdir}"
+# Build root-anchored (/) sparse patterns so each DOC_FILES entry matches a
+# single repo-root path, mirroring the original `cp ${srcdir}/${doc_file}`
+# semantics and avoiding fetching same-named files from subdirectories.
+sparse_patterns=""
+for doc_file in ${doc_files}; do
+  sparse_patterns="${sparse_patterns} /${doc_file}"
+done
+(
+  cd "${srcdir}"
+  # shellcheck disable=SC2086  # sparse_patterns is an intentionally word-split list
+  git sparse-checkout set --no-cone ${sparse_patterns}
+)
 for doc_file in ${doc_files}; do
   cp "${srcdir}/${doc_file}" "${docsdir}/"
 done
