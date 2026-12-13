@@ -2,7 +2,7 @@
 
 Name:           gogcli
 Version:        0.49.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -10,7 +10,7 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-BuildRequires:  golang >= 1.25
+BuildRequires:  golang >= 1.26
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -27,6 +27,11 @@ export CGO_ENABLED=0
 # breaks our CGO_ENABLED=0 build, so opt out. Harmless on upstream Go (Fedora),
 # which ignores this Microsoft-specific variable.
 export MS_GO_NOSYSTEMCRYPTO=1
+# Build with the chroot's Go toolchain only. Upstream pins a newer toolchain
+# in go.mod; the SRPM lowers the go directive to 1.26 so any builder Go
+# >= 1.26 can build the vendored tree without fetching a toolchain over the
+# network (which is unavailable in the mock build root).
+export GOTOOLCHAIN=local
 export GOFLAGS="-mod=vendor -trimpath"
 VERSION="v%{version}"
 COMMIT="$(tr -d '\n' < .copr-commit)"
@@ -51,6 +56,13 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Fri Dec 11 2026 matt haigh <matthaigh27@gmail.com> - 0.49.0-2
+- Raise GO_VERSION_COMPAT and BuildRequires to golang >= 1.26 (a dependency,
+  cloud.google.com/go/pubsub/v2, now requires go >= 1.26) and drop the
+  upstream go.mod toolchain pin via the shared make_srpm.sh so the vendored
+  build no longer tries to fetch the go 1.27 toolchain; build with
+  GOTOOLCHAIN=local
+
 * Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-1
 - Update to v0.49.0
 

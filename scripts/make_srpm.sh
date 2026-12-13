@@ -75,6 +75,10 @@ if [ -n "$go_version_compat" ]; then
       updated = 1
       next
     }
+    # Drop any toolchain pin: it would otherwise override the lowered go
+    # directive and make go try to fetch a newer toolchain (which fails in
+    # the offline mock build root).
+    /^toolchain / { next }
     { print }
     END { if (!updated) exit 2 }
   ' "${srcdir}/go.mod" >"$go_mod_tmp" || {
