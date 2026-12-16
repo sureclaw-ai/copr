@@ -8,7 +8,7 @@
 %global __os_install_post %{nil}
 
 Name:           claude-code
-Version:        2.1.347
+Version:        2.1.348
 Release:        1%{?dist}
 Summary:        Anthropic Claude Code terminal assistant
 
@@ -46,6 +46,9 @@ install -Dpm0755 %{SOURCE2} %{buildroot}%{_bindir}/claude
 %{_bindir}/claude
 
 %changelog
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.348-1
+- Update to v2.1.348
+
 * Tue Dec 15 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.347-1
 - Update to v2.1.347
 
