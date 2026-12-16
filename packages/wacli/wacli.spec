@@ -2,7 +2,7 @@
 
 Name:           wacli
 Version:        0.28.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        WhatsApp CLI for sync, search, and send
 
 License:        MIT
@@ -11,7 +11,13 @@ Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
 BuildRequires:  gcc
-BuildRequires:  golang >= 1.25
+# openSUSE ships the Go toolchain as versioned "go" packages that do not
+# provide a versioned "golang" capability, so select the right name per distro.
+%if 0%{?suse_version}
+BuildRequires:  go >= 1.26
+%else
+BuildRequires:  golang >= 1.26
+%endif
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -45,6 +51,11 @@ install -Dpm0755 wacli %{buildroot}%{_bindir}/wacli
 %{_bindir}/wacli
 
 %changelog
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.28.0-2
+- Pin the vendored go.mod compat directive (GO_VERSION_COMPAT) so the SRPM
+  builder can run "go mod tidy"/"go mod vendor"; upstream requires Go >= 1.26
+- Require Go >= 1.26 and use the distro-appropriate package name on openSUSE
+
 * Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 0.28.0-1
 - Update to v0.28.0
 
