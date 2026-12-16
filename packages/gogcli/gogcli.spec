@@ -2,7 +2,7 @@
 
 Name:           gogcli
 Version:        0.49.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -10,7 +10,13 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-BuildRequires:  golang >= 1.25
+# openSUSE ships the Go toolchain as versioned "go" packages that do not
+# provide a versioned "golang" capability, so select the right name per distro.
+%if 0%{?suse_version}
+BuildRequires:  go >= 1.26
+%else
+BuildRequires:  golang >= 1.26
+%endif
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -51,6 +57,10 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-2
+- Require Go >= 1.26 and use the distro-appropriate package name on openSUSE
+  Leap 16.0, whose "go" packages do not provide a versioned "golang" capability
+
 * Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-1
 - Update to v0.49.0
 
