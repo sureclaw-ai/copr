@@ -96,8 +96,6 @@ rm -rf "${srcdir}/.git"
   go mod tidy
 )
 
-tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${package_name}-${version}"
-
 (
   cd "$srcdir"
   export GOFLAGS="-mod=mod"
@@ -105,7 +103,36 @@ tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${pac
   go mod vendor
 )
 
+# Package the vendor tree (built from the consistent, tidy'd go.mod) before we
+# normalize the go directive below: `go mod vendor` refuses to run against a
+# go.mod whose go directive is lower than its dependencies require.
 tar -C "$srcdir" -czf "${sources_dir}/${package_name}-${version}-vendor.tar.gz" vendor
+rm -rf "${srcdir}/vendor"
+
+if [ -n "$go_version_compat" ]; then
+  # `go mod tidy` above re-raises the `go` directive back up to the highest
+  # version required by any dependency (undoing the rewrite we did before tidy)
+  # and keeps/adds a `toolchain` line. openSUSE's Go ships with
+  # GOTOOLCHAIN=local, which refuses to download or switch to a newer Go
+  # toolchain: if the vendored go.mod requires a `go` version newer than the
+  # chroot's installed Go, the %build step fails hard with
+  #   go: go.mod requires go >= X (running go Y; GOTOOLCHAIN=local)
+  # (the toolchain line itself is ignored under =local; the `go` directive is
+  # the hard floor). Re-pin the `go` directive to the compatibility version and
+  # drop the `toolchain` directive so the package builds against whatever Go the
+  # target chroot provides instead of demanding a specific/newer one. The
+  # already-vendored tree stays consistent with a lowered go directive under
+  # `go build -mod=vendor`.
+  go_mod_tmp="${srcdir}/go.mod.tmp"
+  awk -v compat="$go_version_compat" '
+    /^go [0-9]+\.[0-9]+(\.[0-9]+)?$/ { print "go " compat; next }
+    /^toolchain / { next }
+    { print }
+  ' "${srcdir}/go.mod" >"$go_mod_tmp"
+  mv "$go_mod_tmp" "${srcdir}/go.mod"
+fi
+
+tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${package_name}-${version}"
 
 rpmbuild -bs "$spec" \
   --define "_sourcedir ${sources_dir}" \
