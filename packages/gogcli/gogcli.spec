@@ -2,7 +2,7 @@
 
 Name:           gogcli
 Version:        0.49.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -10,7 +10,7 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-BuildRequires:  golang >= 1.25
+BuildRequires:  golang >= 1.26
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -51,6 +51,12 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Sat Dec 19 2026 Claude Code <noreply@anthropic.com> - 0.49.0-2
+- Require golang >= 1.26 to match the module's true minimum. A vendored
+  dependency (cloud.google.com/go/auth) requires Go 1.26, so chroots that
+  resolve "golang >= 1.25" to Go 1.25 (e.g. openSUSE Leap 16.0 before it
+  shipped Go 1.26) fail %build under GOTOOLCHAIN=local
+
 * Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-1
 - Update to v0.49.0
 
