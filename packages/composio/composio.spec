@@ -13,7 +13,7 @@
 %global __requires_exclude_from ^%{_prefix}/lib/composio/.*$
 
 Name:           composio
-Version:        0.6.7
+Version:        0.6.8
 Release:        1%{?dist}
 Summary:        Composio CLI for connecting AI agents to external tools
 
@@ -80,6 +80,9 @@ ln -s %{_prefix}/lib/composio/composio %{buildroot}%{_bindir}/composio
 %{_prefix}/lib/composio/
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 0.6.8-1
+- Update to v0.6.8
+
 * Tue Dec 15 2026 Codex Automation <noreply@users.noreply.github.com> - 0.6.7-1
 - Update to v0.6.7
 

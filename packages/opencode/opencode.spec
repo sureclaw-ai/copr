@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           opencode
-Version:        2.5.1
+Version:        2.6.4
 Release:        1%{?dist}
 Summary:        Open source AI coding agent for the terminal
 
@@ -38,6 +38,9 @@ install -Dpm0755 opencode %{buildroot}%{_bindir}/opencode
 %{_bindir}/opencode
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.4-1
+- Update to v2.6.4
+
 * Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 2.5.1-1
 - Update to v2.5.1
 
