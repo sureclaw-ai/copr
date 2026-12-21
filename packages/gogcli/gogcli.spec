@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           gogcli
-Version:        0.49.0
-Release:        2%{?dist}
+Version:        0.50.0
+Release:        1%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -57,6 +57,9 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Mon Dec 21 2026 Codex Automation <noreply@users.noreply.github.com> - 0.50.0-1
+- Update to v0.50.0
+
 * Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-2
 - Require Go >= 1.26 and use the distro-appropriate package name on openSUSE
   Leap 16.0, whose "go" packages do not provide a versioned "golang" capability
