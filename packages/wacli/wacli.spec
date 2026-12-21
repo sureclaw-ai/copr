@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           wacli
-Version:        0.18.1
+Version:        0.29.0
 Release:        1%{?dist}
 Summary:        WhatsApp CLI for sync, search, and send
 
@@ -45,6 +45,48 @@ install -Dpm0755 wacli %{buildroot}%{_bindir}/wacli
 %{_bindir}/wacli
 
 %changelog
+* Mon Dec 21 2026 Codex Automation <noreply@users.noreply.github.com> - 0.29.0-1
+- Update to v0.29.0
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 0.28.0-1
+- Update to v0.28.0
+
+* Sun Dec 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.27.0-1
+- Update to v0.27.0
+
+* Tue Nov 17 2026 Codex Automation <noreply@users.noreply.github.com> - 0.26.1-1
+- Update to v0.26.1
+
+* Fri Nov 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.26.0-1
+- Update to v0.26.0
+
+* Tue Oct 27 2026 Codex Automation <noreply@users.noreply.github.com> - 0.25.1-1
+- Update to v0.25.1
+
+* Sat Oct 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.25.0-1
+- Update to v0.25.0
+
+* Thu Oct 22 2026 Codex Automation <noreply@users.noreply.github.com> - 0.24.0-1
+- Update to v0.24.0
+
+* Fri Oct 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.22.0-1
+- Update to v0.22.0
+
+* Mon Oct 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.21.0-1
+- Update to v0.21.0
+
+* Thu Oct 01 2026 Codex Automation <noreply@users.noreply.github.com> - 0.20.0-1
+- Update to v0.20.0
+
+* Fri Sep 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.19.0-1
+- Update to v0.19.0
+
+* Wed Sep 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.18.3-1
+- Update to v0.18.3
+
+* Sat Sep 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.18.2-1
+- Update to v0.18.2
+
 * Tue Sep 08 2026 Codex Automation <noreply@users.noreply.github.com> - 0.18.1-1
 - Update to v0.18.1
 

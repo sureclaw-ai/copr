@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           opencode
-Version:        1.18.29
+Version:        2.6.6
 Release:        1%{?dist}
 Summary:        Open source AI coding agent for the terminal
 
@@ -38,6 +38,153 @@ install -Dpm0755 opencode %{buildroot}%{_bindir}/opencode
 %{_bindir}/opencode
 
 %changelog
+* Sun Dec 21 2026 Claude Automation <noreply@anthropic.com> - 2.6.6-1
+- Pin to v2.6.6, the latest tag with published release binaries (v2.6.7 tag has no release assets yet)
+
+* Mon Dec 21 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.7-1
+- Update to v2.6.7
+
+* Sun Dec 20 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.5-1
+- Update to v2.6.5
+
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.4-1
+- Update to v2.6.4
+
+* Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 2.5.1-1
+- Update to v2.5.1
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 2.5.0-1
+- Update to v2.5.0
+
+* Tue Dec 08 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.6-1
+- Update to v2.4.6
+
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.5-1
+- Update to v2.4.5
+
+* Fri Dec 04 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.4-1
+- Update to v2.4.4
+
+* Mon Nov 30 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.3-1
+- Update to v2.4.3
+
+* Thu Nov 26 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.2-1
+- Update to v2.4.2
+
+* Tue Nov 24 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.1-1
+- Update to v2.4.1
+
+* Thu Nov 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.3.2-1
+- Update to v2.3.2
+
+* Sun Nov 15 2026 Codex Automation <noreply@users.noreply.github.com> - 2.3.0-1
+- Update to v2.3.0
+
+* Wed Nov 11 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.7-1
+- Update to v2.2.7
+
+* Sat Nov 07 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.6-1
+- Update to v2.2.6
+
+* Sat Oct 31 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.5-1
+- Update to v2.2.5
+
+* Fri Oct 30 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.2-1
+- Update to v2.2.2
+
+* Thu Oct 29 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.1-1
+- Update to v2.2.1
+
+* Wed Oct 28 2026 Codex Automation <noreply@users.noreply.github.com> - 2.2.0-1
+- Update to v2.2.0
+
+* Sat Oct 24 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.4-1
+- Update to v2.1.4
+
+* Fri Oct 23 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.3-1
+- Update to v2.1.3
+
+* Wed Oct 21 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.2-1
+- Update to v2.1.2
+
+* Sat Oct 17 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.32-1
+- Update to v2.0.32
+
+* Fri Oct 16 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.30-1
+- Update to v2.0.30
+
+* Thu Oct 15 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.29-1
+- Update to v2.0.29
+
+* Wed Oct 14 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.28-1
+- Update to v2.0.28
+
+* Mon Oct 12 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.27-1
+- Update to v2.0.27
+
+* Fri Oct 09 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.26-1
+- Update to v2.0.26
+
+* Tue Oct 06 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.24-1
+- Update to v2.0.24
+
+* Mon Oct 05 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.23-1
+- Update to v2.0.23
+
+* Fri Oct 02 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.22-1
+- Update to v2.0.22
+
+* Thu Oct 01 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.21-1
+- Update to v2.0.21
+
+* Wed Sep 30 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.20-1
+- Update to v2.0.20
+
+* Tue Sep 29 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.19-1
+- Update to v2.0.19
+
+* Sat Sep 26 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.18-1
+- Update to v2.0.18
+
+* Fri Sep 25 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.16-1
+- Update to v2.0.16
+
+* Thu Sep 24 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.15-1
+- Update to v2.0.15
+
+* Wed Sep 23 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.14-1
+- Update to v2.0.14
+
+* Tue Sep 22 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.12-1
+- Update to v2.0.12
+
+* Mon Sep 21 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.11-1
+- Update to v2.0.11
+
+* Sun Sep 20 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.10-1
+- Update to v2.0.10
+
+* Sat Sep 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.8-1
+- Update to v2.0.8
+
+* Fri Sep 18 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.7-1
+- Update to v2.0.7
+
+* Thu Sep 17 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.5-1
+- Update to v2.0.5
+
+* Wed Sep 16 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.4-1
+- Update to v2.0.4
+
+* Sun Sep 13 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.3-1
+- Update to v2.0.3
+
+* Sat Sep 12 2026 Codex Automation <noreply@users.noreply.github.com> - 2.0.0-1
+- Update to v2.0.0
+
+* Wed Sep 09 2026 Codex Automation <noreply@users.noreply.github.com> - 1.18.30-1
+- Update to v1.18.30
+
 * Sat Sep 05 2026 Codex Automation <noreply@users.noreply.github.com> - 1.18.29-1
 - Update to v1.18.29
 

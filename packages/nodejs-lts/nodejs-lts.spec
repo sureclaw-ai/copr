@@ -5,7 +5,7 @@
 %global __os_install_post %{nil}
 
 Name:           nodejs-lts
-Version:        24.20.0
+Version:        26.15.1
 Release:        1%{?dist}
 Summary:        Latest LTS Node.js release from the official binary distribution
 
@@ -87,6 +87,30 @@ PATH="%{buildroot}%{_bindir}:$PATH" \
 %{_mandir}/man1/node.1*
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 26.15.1-1
+- Update to v26.15.1
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 26.15.0-1
+- Update to v26.15.0
+
+* Tue Dec 01 2026 Codex Automation <noreply@users.noreply.github.com> - 26.14.0-1
+- Update to v26.14.0
+
+* Thu Nov 12 2026 Codex Automation <noreply@users.noreply.github.com> - 26.13.1-1
+- Update to v26.13.1
+
+* Thu Oct 29 2026 Codex Automation <noreply@users.noreply.github.com> - 26.13.0-1
+- Update to v26.13.0
+
+* Thu Oct 22 2026 Codex Automation <noreply@users.noreply.github.com> - 24.22.1-1
+- Update to v24.22.1
+
+* Thu Oct 15 2026 Codex Automation <noreply@users.noreply.github.com> - 24.22.0-1
+- Update to v24.22.0
+
+* Wed Sep 09 2026 Codex Automation <noreply@users.noreply.github.com> - 24.21.0-1
+- Update to v24.21.0
+
 * Fri Aug 28 2026 Codex Automation <noreply@users.noreply.github.com> - 24.20.0-1
 - Update to v24.20.0
 

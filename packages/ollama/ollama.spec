@@ -3,7 +3,7 @@
 %global __requires_exclude_from ^%{_prefix}/lib/ollama/.*$
 
 Name:           ollama
-Version:        0.33.3
+Version:        0.40.25
 Release:        1%{?dist}
 Summary:        Local LLM runner and API server
 
@@ -56,6 +56,102 @@ done
 %{_prefix}/lib/ollama/
 
 %changelog
+* Sun Dec 20 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.25-1
+- Update to v0.40.25
+
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.24-1
+- Update to v0.40.24
+
+* Thu Dec 17 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.23-1
+- Update to v0.40.23
+
+* Sat Dec 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.22-1
+- Update to v0.40.22
+
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.21-1
+- Update to v0.40.21
+
+* Sat Nov 28 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.19-1
+- Update to v0.40.19
+
+* Tue Nov 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.18-1
+- Update to v0.40.18
+
+* Sat Nov 21 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.17-1
+- Update to v0.40.17
+
+* Tue Nov 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.16-1
+- Update to v0.40.16
+
+* Fri Nov 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.15-1
+- Update to v0.40.15
+
+* Wed Nov 04 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.14-1
+- Update to v0.40.14
+
+* Thu Oct 29 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.13-1
+- Update to v0.40.13
+
+* Wed Oct 28 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.12-1
+- Update to v0.40.12
+
+* Sun Oct 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.11-1
+- Update to v0.40.11
+
+* Sat Oct 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.10-1
+- Update to v0.40.10
+
+* Fri Oct 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.9-1
+- Update to v0.40.9
+
+* Thu Oct 22 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.8-1
+- Update to v0.40.8
+
+* Wed Oct 21 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.7-1
+- Update to v0.40.7
+
+* Sun Oct 18 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.6-1
+- Update to v0.40.6
+
+* Fri Oct 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.5-1
+- Update to v0.40.5
+
+* Wed Oct 14 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.4-1
+- Update to v0.40.4
+
+* Mon Oct 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.3-1
+- Update to v0.40.3
+
+* Fri Oct 09 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.2-1
+- Update to v0.40.2
+
+* Thu Oct 08 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.1-1
+- Update to v0.40.1
+
+* Wed Oct 07 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.0-1
+- Update to v0.40.0
+
+* Sat Oct 03 2026 Codex Automation <noreply@users.noreply.github.com> - 0.35.1-1
+- Update to v0.35.1
+
+* Wed Sep 30 2026 Codex Automation <noreply@users.noreply.github.com> - 0.35.0-1
+- Update to v0.35.0
+
+* Thu Sep 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.34.4-1
+- Update to v0.34.4
+
+* Wed Sep 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.34.3-1
+- Update to v0.34.3
+
+* Fri Sep 18 2026 Codex Automation <noreply@users.noreply.github.com> - 0.34.2-1
+- Update to v0.34.2
+
+* Wed Sep 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.34.1-1
+- Update to v0.34.1
+
+* Fri Sep 11 2026 Codex Automation <noreply@users.noreply.github.com> - 0.34.0-1
+- Update to v0.34.0
+
 * Fri Sep 04 2026 Codex Automation <noreply@users.noreply.github.com> - 0.33.3-1
 - Update to v0.33.3
 

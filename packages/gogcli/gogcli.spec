@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           gogcli
-Version:        0.39.1
+Version:        0.50.0
 Release:        1%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
@@ -10,7 +10,13 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-BuildRequires:  golang >= 1.25
+# openSUSE ships the Go toolchain as versioned "go" packages that do not
+# provide a versioned "golang" capability, so select the right name per distro.
+%if 0%{?suse_version}
+BuildRequires:  go >= 1.26
+%else
+BuildRequires:  golang >= 1.26
+%endif
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -51,6 +57,55 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Mon Dec 21 2026 Codex Automation <noreply@users.noreply.github.com> - 0.50.0-1
+- Update to v0.50.0
+
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-2
+- Require Go >= 1.26 and use the distro-appropriate package name on openSUSE
+  Leap 16.0, whose "go" packages do not provide a versioned "golang" capability
+
+* Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 0.49.0-1
+- Update to v0.49.0
+
+* Sun Dec 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.3-1
+- Update to v0.48.3
+
+* Sun Nov 29 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.2-1
+- Update to v0.48.2
+
+* Tue Nov 17 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.1-1
+- Update to v0.48.1
+
+* Fri Nov 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.48.0-1
+- Update to v0.48.0
+
+* Tue Oct 27 2026 Codex Automation <noreply@users.noreply.github.com> - 0.47.1-1
+- Update to v0.47.1
+
+* Sat Oct 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.47.0-1
+- Update to v0.47.0
+
+* Thu Oct 22 2026 Codex Automation <noreply@users.noreply.github.com> - 0.46.0-1
+- Update to v0.46.0
+
+* Fri Oct 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.45.0-1
+- Update to v0.45.0
+
+* Mon Oct 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.44.0-1
+- Update to v0.44.0
+
+* Thu Oct 01 2026 Codex Automation <noreply@users.noreply.github.com> - 0.43.0-1
+- Update to v0.43.0
+
+* Sat Sep 26 2026 Codex Automation <noreply@users.noreply.github.com> - 0.42.0-1
+- Update to v0.42.0
+
+* Wed Sep 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.41.0-1
+- Update to v0.41.0
+
+* Sat Sep 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.40.0-1
+- Update to v0.40.0
+
 * Sun Sep 06 2026 Codex Automation <noreply@users.noreply.github.com> - 0.39.1-1
 - Update to v0.39.1
 

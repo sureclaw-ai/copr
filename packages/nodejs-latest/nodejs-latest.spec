@@ -5,7 +5,7 @@
 %global __os_install_post %{nil}
 
 Name:           nodejs-latest
-Version:        26.8.1
+Version:        26.15.1
 Release:        1%{?dist}
 Summary:        Latest stable Node.js release from the official binary distribution
 
@@ -87,6 +87,39 @@ PATH="%{buildroot}%{_bindir}:$PATH" \
 %{_mandir}/man1/node.1*
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 26.15.1-1
+- Update to v26.15.1
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 26.15.0-1
+- Update to v26.15.0
+
+* Tue Dec 01 2026 Codex Automation <noreply@users.noreply.github.com> - 26.14.0-1
+- Update to v26.14.0
+
+* Thu Nov 12 2026 Codex Automation <noreply@users.noreply.github.com> - 26.13.1-1
+- Update to v26.13.1
+
+* Thu Oct 29 2026 Codex Automation <noreply@users.noreply.github.com> - 26.13.0-1
+- Update to v26.13.0
+
+* Thu Oct 22 2026 Codex Automation <noreply@users.noreply.github.com> - 26.12.1-1
+- Update to v26.12.1
+
+* Thu Oct 15 2026 Codex Automation <noreply@users.noreply.github.com> - 26.12.0-1
+- Update to v26.12.0
+
+* Thu Oct 08 2026 Codex Automation <noreply@users.noreply.github.com> - 26.11.1-1
+- Update to v26.11.1
+
+* Wed Sep 23 2026 Codex Automation <noreply@users.noreply.github.com> - 26.10.0-1
+- Update to v26.10.0
+
+* Thu Sep 17 2026 Codex Automation <noreply@users.noreply.github.com> - 26.9.0-1
+- Update to v26.9.0
+
+* Thu Sep 10 2026 Codex Automation <noreply@users.noreply.github.com> - 26.8.2-1
+- Update to v26.8.2
+
 * Fri Aug 28 2026 Codex Automation <noreply@users.noreply.github.com> - 26.8.1-1
 - Update to v26.8.1
 
