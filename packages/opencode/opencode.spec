@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           opencode
-Version:        2.3.0
+Version:        2.6.7
 Release:        1%{?dist}
 Summary:        Open source AI coding agent for the terminal
 
@@ -38,6 +38,42 @@ install -Dpm0755 opencode %{buildroot}%{_bindir}/opencode
 %{_bindir}/opencode
 
 %changelog
+* Mon Dec 21 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.7-1
+- Update to v2.6.7
+
+* Sun Dec 20 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.5-1
+- Update to v2.6.5
+
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.6.4-1
+- Update to v2.6.4
+
+* Thu Dec 10 2026 Codex Automation <noreply@users.noreply.github.com> - 2.5.1-1
+- Update to v2.5.1
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 2.5.0-1
+- Update to v2.5.0
+
+* Tue Dec 08 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.6-1
+- Update to v2.4.6
+
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.5-1
+- Update to v2.4.5
+
+* Fri Dec 04 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.4-1
+- Update to v2.4.4
+
+* Mon Nov 30 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.3-1
+- Update to v2.4.3
+
+* Thu Nov 26 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.2-1
+- Update to v2.4.2
+
+* Tue Nov 24 2026 Codex Automation <noreply@users.noreply.github.com> - 2.4.1-1
+- Update to v2.4.1
+
+* Thu Nov 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.3.2-1
+- Update to v2.3.2
+
 * Sun Nov 15 2026 Codex Automation <noreply@users.noreply.github.com> - 2.3.0-1
 - Update to v2.3.0
 

@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           codex
-Version:        0.169.0
+Version:        0.179.0
 Release:        1%{?dist}
 Summary:        Coding agent that runs locally in your terminal
 
@@ -42,6 +42,39 @@ install -Dpm0755 codex %{buildroot}%{_bindir}/codex
 %{_bindir}/codex
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 0.179.0-1
+- Update to v0.179.0
+
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 0.178.0-1
+- Update to v0.178.0
+
+* Sun Dec 13 2026 Codex Automation <noreply@users.noreply.github.com> - 0.177.4-1
+- Update to v0.177.4
+
+* Sat Dec 12 2026 Codex Automation <noreply@users.noreply.github.com> - 0.177.3-1
+- Update to v0.177.3
+
+* Fri Dec 11 2026 Codex Automation <noreply@users.noreply.github.com> - 0.177.1-1
+- Update to v0.177.1
+
+* Wed Dec 09 2026 Codex Automation <noreply@users.noreply.github.com> - 0.175.0-1
+- Update to v0.175.0
+
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 0.174.0-1
+- Update to v0.174.0
+
+* Wed Dec 02 2026 Codex Automation <noreply@users.noreply.github.com> - 0.173.0-1
+- Update to v0.173.0
+
+* Tue Nov 24 2026 Codex Automation <noreply@users.noreply.github.com> - 0.172.0-1
+- Update to v0.172.0
+
+* Fri Nov 20 2026 Codex Automation <noreply@users.noreply.github.com> - 0.171.0-1
+- Update to v0.171.0
+
+* Thu Nov 19 2026 Codex Automation <noreply@users.noreply.github.com> - 0.170.0-1
+- Update to v0.170.0
+
 * Sun Nov 15 2026 Codex Automation <noreply@users.noreply.github.com> - 0.169.0-1
 - Update to v0.169.0
 

@@ -8,7 +8,7 @@
 %global __os_install_post %{nil}
 
 Name:           claude-code
-Version:        2.1.326
+Version:        2.1.353
 Release:        1%{?dist}
 Summary:        Anthropic Claude Code terminal assistant
 
@@ -46,6 +46,51 @@ install -Dpm0755 %{SOURCE2} %{buildroot}%{_bindir}/claude
 %{_bindir}/claude
 
 %changelog
+* Sat Dec 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.353-1
+- Update to v2.1.353
+
+* Thu Dec 17 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.351-1
+- Update to v2.1.351
+
+* Wed Dec 16 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.348-1
+- Update to v2.1.348
+
+* Tue Dec 15 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.347-1
+- Update to v2.1.347
+
+* Sat Dec 12 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.346-1
+- Update to v2.1.346
+
+* Fri Dec 11 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.341-1
+- Update to v2.1.341
+
+* Sat Dec 05 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.337-1
+- Update to v2.1.337
+
+* Fri Dec 04 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.336-1
+- Update to v2.1.336
+
+* Wed Dec 02 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.334-1
+- Update to v2.1.334
+
+* Tue Dec 01 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.333-1
+- Update to v2.1.333
+
+* Wed Nov 25 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.332-1
+- Update to v2.1.332
+
+* Tue Nov 24 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.331-1
+- Update to v2.1.331
+
+* Sat Nov 21 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.330-1
+- Update to v2.1.330
+
+* Fri Nov 20 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.329-1
+- Update to v2.1.329
+
+* Thu Nov 19 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.328-1
+- Update to v2.1.328
+
 * Tue Nov 17 2026 Codex Automation <noreply@users.noreply.github.com> - 2.1.326-1
 - Update to v2.1.326
 
