@@ -117,7 +117,9 @@ download_release_asset "${release_asset_aarch64}" "${release_source_aarch64}"
 # disk and fail the SRPM build before it starts. Fetch just the doc files
 # with a blobless, sparse checkout to keep the builder footprint small.
 git clone --depth 1 --branch "${tag}" --filter=blob:none --no-checkout "${upstream_url}" "${srcdir}"
-git -C "${srcdir}" sparse-checkout set --no-cone ${doc_files}
+# Anchor each pattern to the repo root so e.g. LICENSE does not match every
+# LICENSE file in the tree.
+git -C "${srcdir}" sparse-checkout set --no-cone $(printf "/%s " ${doc_files})
 git -C "${srcdir}" checkout
 for doc_file in ${doc_files}; do
   cp "${srcdir}/${doc_file}" "${docsdir}/"
