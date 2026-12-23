@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           codex
-Version:        0.179.0
-Release:        2%{?dist}
+Version:        0.180.0
+Release:        1%{?dist}
 Summary:        Coding agent that runs locally in your terminal
 
 License:        Apache-2.0
@@ -45,6 +45,9 @@ install -Dpm0755 bin/codex-code-mode-host %{buildroot}%{_bindir}/codex-code-mode
 %{_bindir}/codex-code-mode-host
 
 %changelog
+* Wed Dec 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.180.0-1
+- Update to v0.180.0
+
 * Tue Dec 22 2026 Gamaliel <noreply@users.noreply.github.com> - 0.179.0-2
 - Switch to the upstream codex-package release archives and ship
   codex-code-mode-host next to codex; without it code mode fails with
