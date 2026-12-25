@@ -70,6 +70,11 @@ if [ -n "$go_version_compat" ]; then
   fi
   go_mod_tmp="${srcdir}/go.mod.tmp"
   awk -v compat="$go_version_compat" '
+    # Drop any toolchain directive. Left in place it overrides the pinned
+    # GO_VERSION_COMPAT go line and makes go try to fetch/switch to that exact
+    # toolchain (e.g. "go: downloading go1.27.5"), which fails on a
+    # network/disk-restricted builder. A no-op when no toolchain line exists.
+    /^toolchain / { next }
     /^go [0-9]+\.[0-9]+(\.[0-9]+)?$/ && !updated {
       print "go " compat
       updated = 1
@@ -93,6 +98,8 @@ rm -rf "${srcdir}/.git"
   cd "$srcdir"
   export GOFLAGS="-mod=mod"
   export GOWORK=off
+  # Use only the builder's installed Go; never download or switch toolchains.
+  export GOTOOLCHAIN=local
   go mod tidy
 )
 
@@ -102,6 +109,8 @@ tar -C "$workdir" -czf "${sources_dir}/${package_name}-${version}.tar.gz" "${pac
   cd "$srcdir"
   export GOFLAGS="-mod=mod"
   export GOWORK=off
+  # Use only the builder's installed Go; never download or switch toolchains.
+  export GOTOOLCHAIN=local
   go mod vendor
 )
 
