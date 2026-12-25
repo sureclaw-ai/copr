@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           wacli
-Version:        0.30.2
+Version:        0.31.0
 Release:        1%{?dist}
 Summary:        WhatsApp CLI for sync, search, and send
 
@@ -45,6 +45,9 @@ install -Dpm0755 wacli %{buildroot}%{_bindir}/wacli
 %{_bindir}/wacli
 
 %changelog
+* Fri Dec 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.31.0-1
+- Update to v0.31.0
+
 * Wed Dec 23 2026 Codex Automation <noreply@users.noreply.github.com> - 0.30.2-1
 - Update to v0.30.2
 
