@@ -125,17 +125,21 @@ async def latest_github_release_version(
     tag_prefix: str,
     tag_version_pattern: str,
 ) -> str:
-    # Use the published-release tag rather than the newest git tag: projects like
-    # ollama tag a version before publishing the release (and its prebuilt binary
-    # assets), so bumping on the tag alone produces an SRPM whose asset downloads
-    # 404. The releases/latest endpoint only ever returns a published, non-draft,
-    # non-prerelease release, which is guaranteed to carry its assets.
+    # Use the newest published release that actually carries its binary assets,
+    # not merely the newest published-release tag. Projects like ollama/opencode
+    # create the GitHub release (and tag) seconds-to-minutes before CI finishes
+    # uploading the prebuilt tarballs, so a release can be published yet still
+    # have an empty asset list. Bumping the spec to such a version makes the Copr
+    # SRPM build's `curl -fsSL .../releases/download/<tag>/<asset>` return 404, so
+    # the SRPM never builds (state failed, source version None, all chroots fail).
+    # Requiring a non-empty asset list skips that upload window and naturally
+    # falls back to the previous fully-published release (i.e. no premature bump).
     tag_re = re.compile(rf"^{re.escape(tag_prefix)}{tag_version_pattern}$")
 
     def fetch() -> str:
         repo_path = github_repo_path(upstream_url)
         request = urllib.request.Request(
-            f"https://api.github.com/repos/{repo_path}/releases/latest",
+            f"https://api.github.com/repos/{repo_path}/releases?per_page=30",
             headers={
                 "User-Agent": "gogcli-copr-check-upstream/1.0",
                 "Accept": "application/vnd.github+json",
@@ -145,15 +149,23 @@ async def latest_github_release_version(
         if token:
             request.add_header("Authorization", f"Bearer {token}")
         with urllib.request.urlopen(request, timeout=DEFAULT_HTTP_TIMEOUT) as response:
-            release = json.load(response)
-        tag = release.get("tag_name", "")
-        match = tag_re.match(tag)
-        if not match:
+            releases = json.load(response)
+        candidates: list[str] = []
+        for release in releases:
+            if release.get("draft") or release.get("prerelease"):
+                continue
+            # A published release with no uploaded assets is not usable yet.
+            if not release.get("assets"):
+                continue
+            match = tag_re.match(release.get("tag_name", ""))
+            if match:
+                candidates.append(match.group(1))
+        if not candidates:
             raise RuntimeError(
-                f"latest GitHub release tag {tag!r} for {upstream_url} does not "
-                f"match {tag_prefix!r}{tag_version_pattern}"
+                f"no published GitHub release with assets for {upstream_url} "
+                f"matching {tag_prefix!r}{tag_version_pattern}"
             )
-        return match.group(1)
+        return max(candidates, key=version_key)
 
     return await asyncio.to_thread(fetch)
 
