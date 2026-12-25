@@ -2,7 +2,7 @@
 
 Name:           gogcli
 Version:        0.52.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Workspace CLI for the terminal
 
 License:        MIT
@@ -10,13 +10,14 @@ URL:            https://github.com/openclaw/gogcli
 Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
-# openSUSE ships the Go toolchain as versioned "go" packages that do not
-# provide a versioned "golang" capability, so select the right name per distro.
-%if 0%{?suse_version}
-BuildRequires:  go >= 1.26
-%else
-BuildRequires:  golang >= 1.26
-%endif
+# Copr builds a single SRPM on Fedora and rebuilds it unchanged on every target
+# chroot, so the BuildRequires baked into the SRPM header is evaluated once, in
+# the Fedora srpm-builder, where 0%%{?suse_version} is 0. A %%if 0%%{?suse_version}
+# conditional therefore never selects the openSUSE branch at chroot build time.
+# Use a distro-agnostic boolean dependency instead: Fedora/EL/Azure Linux ship a
+# "golang" package (which also provides the "go" capability), while openSUSE
+# ships versioned "go" packages that provide "go" but not "golang".
+BuildRequires:  (golang >= 1.26 or go >= 1.26)
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -57,6 +58,12 @@ install -Dpm0755 gog %{buildroot}%{_bindir}/gog
 %{_bindir}/gog
 
 %changelog
+* Fri Dec 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.52.0-2
+- Fix openSUSE Leap 16.0 build: use a distro-agnostic boolean BuildRequires
+  "(golang >= 1.26 or go >= 1.26)". The previous %%if 0%%{?suse_version}
+  conditional was evaluated in the Fedora srpm-builder, freezing "golang >= 1.26"
+  into the SRPM header that every chroot reuses, which openSUSE cannot satisfy.
+
 * Fri Dec 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.52.0-1
 - Update to v0.52.0
 

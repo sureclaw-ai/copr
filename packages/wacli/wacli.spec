@@ -2,7 +2,7 @@
 
 Name:           wacli
 Version:        0.31.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        WhatsApp CLI for sync, search, and send
 
 License:        MIT
@@ -11,7 +11,15 @@ Source0:        %{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.gz
 
 BuildRequires:  gcc
-BuildRequires:  golang >= 1.25
+# wacli's module graph requires Go >= 1.26 (a dependency bumps the go.mod
+# directive to 1.26 during `go mod tidy`), so the toolchain floor is 1.26.
+# Copr builds a single SRPM on Fedora and rebuilds it unchanged on every target
+# chroot, so the BuildRequires in the SRPM header is evaluated once on the
+# Fedora srpm-builder; a %%if 0%%{?suse_version} conditional can never select the
+# openSUSE branch at chroot-build time. Use a distro-agnostic boolean dependency:
+# Fedora/EL/Azure Linux ship a "golang" package (which also provides "go"),
+# while openSUSE ships versioned "go" packages that provide "go" but not "golang".
+BuildRequires:  (golang >= 1.26 or go >= 1.26)
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -45,6 +53,12 @@ install -Dpm0755 wacli %{buildroot}%{_bindir}/wacli
 %{_bindir}/wacli
 
 %changelog
+* Fri Dec 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.31.0-2
+- Fix openSUSE Leap 16.0 build and set the correct Go floor: use a
+  distro-agnostic boolean BuildRequires "(golang >= 1.26 or go >= 1.26)".
+  openSUSE ships the toolchain as versioned "go" packages with no "golang"
+  capability, and wacli's module graph requires Go >= 1.26.
+
 * Fri Dec 25 2026 Codex Automation <noreply@users.noreply.github.com> - 0.31.0-1
 - Update to v0.31.0
 
