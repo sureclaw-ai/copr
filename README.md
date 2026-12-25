@@ -51,13 +51,25 @@ Add these repository variables:
 - `COPR_OWNER`: COPR owner, for example `yourname` or `@your-group`
 - `COPR_URL` (optional): defaults to `https://copr.fedorainfracloud.org`
 
-Add these repository secrets:
+Add this repository secret (required):
+
+- `COPR_WEBHOOKS`: a JSON object mapping each COPR project in `packages.json` to its custom webhook base URL. Find the URL on each project's **Settings → Integrations** page in COPR (drop the trailing `<PACKAGE_NAME>/`):
+
+  ```json
+  {"codex": "https://copr.fedorainfracloud.org/webhooks/custom/12345/0123abcd-..../", "wacli": "..."}
+  ```
+
+  Builds are triggered through these webhooks. Their secrets don't expire, so day-to-day operation (version bumps, rebuilds) needs no COPR login.
+
+Optional repository secrets, only needed to push project/package *settings* (descriptions, chroots, package source definitions) to COPR:
 
 - `COPR_LOGIN`
 - `COPR_USERNAME`
 - `COPR_TOKEN`
 
-The workflow runs daily at `00:15` UTC, on pushes to `main`, and can also be started manually. Use the manual run with `force_build=true` for the first bootstrap build or to rebuild the currently packaged version.
+COPR API tokens expire after 180 days. Settings are only pushed when `packages.json`, `scripts/ensure_copr.py` or this workflow change, or when the workflow is run manually with `sync_settings=true`; if the token is missing or expired that step only warns, and builds still go out. Renew the token only when you actually need to change COPR settings or add a new package. New Fedora releases are picked up by COPR automatically (`follow-fedora-branching`).
+
+The workflow runs daily at `00:15` UTC, on pushes to `main`, and can also be started manually. Use the manual run with `force_build=true` to rebuild the currently packaged version.
 
 ## How the workflow behaves
 
@@ -70,10 +82,10 @@ The workflow runs daily at `00:15` UTC, on pushes to `main`, and can also be sta
 7. Checks the official Node.js distribution index for the newest stable Current and LTS releases that publish both supported Linux architectures.
 8. Uses `uv` to install the pinned Python toolchain and workflow dependencies from `uv.lock`.
 9. Checks all tracked upstream sources concurrently, updates any package spec whose upstream version changed, and pushes that commit back to this repository.
-10. Ensures each canonical package COPR project exists, enables all currently available COPR chroots for that package's configured architectures except excluded distros, and turns on `follow-fedora-branching`.
+10. When settings inputs changed (or `sync_settings=true`) and a COPR token is available: ensures each canonical package COPR project exists, enables all currently available COPR chroots for that package's configured architectures except excluded distros, and turns on `follow-fedora-branching`.
 11. Ensures every package source points at this repository and uses the `make_srpm` method from its package subdirectory.
 12. Ensures the umbrella COPR project `ai` exists and carries runtime dependencies on the canonical package COPRs.
-13. Starts COPR builds only for canonical package projects whose versions changed, or for all canonical package projects when the manual workflow is run with `force_build=true`.
+13. Starts COPR builds via each project's custom webhook, only for canonical package projects whose versions changed, or for all canonical package projects when the manual workflow is run with `force_build=true`.
 
 ## Notes
 
